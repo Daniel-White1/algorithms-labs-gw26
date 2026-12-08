@@ -84,13 +84,13 @@ candidate. Use values available in that round.
 
 | Round | Entry | Old value | Candidate | New value |
 |---|---|---|---|---|
-| `B` | `A -> C` | 7 | TODO | TODO |
-| `C` | `A -> D` | infinity | TODO | TODO |
-| `C` | `B -> D` | infinity | TODO | TODO |
+| `B` | `A -> C` | 7 | 5 | 5 |
+| `C` | `A -> D` | infinity | 6 | 6 |
+| `C` | `B -> D` | infinity | 3 | 3 |
 
 Give a shortest path from `A` to `D` and its length. 
 
-[**TODO**]
+[`A -> B -> C -> D`]
 
 ### 1.2 Implementation and analysis
 
@@ -104,8 +104,8 @@ negative cycle exists. An empty matrix returns `[]`.
 
 **TODO 1.3:** Derive the time and auxiliary space bounds from the loops
 and copied matrix. Explain why a route found through `B` can be reused
-in the later `C` round. 
-
+in the later `C` round.
+Time complexity is O(n^3) as we have 3 loops, space complexity is O(n^2) as it creates a copy of the weight matrix. The route can be reused as Floyd-Warshal updates the distance matrix in place and processes vertices in order.
 
 
 ---
@@ -158,11 +158,17 @@ Use `a = "cat"` and `b = "cut"`. The first two rows are provided.
 |---|---|---|---|---|
 | Empty | 0 | 1 | 2 | 3 |
 | c | 1 | 0 | 1 | 2 |
-| ca | 2 | TODO | TODO | TODO |
-| cat | 3 | TODO | TODO | TODO |
+| ca | 2 | 1 | 1 | 2 |
+| cat | 3 | 2 | 2 | 1 |
 
 **TODO 2.1:** Fill the six cells. For `dp[2][2]`, show all three candidate
 costs and identify the operation that produces the minimum. 
+`dp[2][2] = ca -> cu`
+deletion (dp[1][2]) + 1 = 1 + 1 = 2
+insertion (dp[2][1]) + 1 = 1 + 1 = 2
+subsitution (dp[1][1]) + 1 = 0 + 1 = 1
+min(2,2,1) = 1
+subsitution produces the minimum cost
 
 ### 2.2 Implementation and analysis
 
@@ -173,6 +179,9 @@ Empty strings are valid inputs. Character comparisons are case-sensitive.
 Explain why transforming an empty string into a nonempty string requires
 a nonzero base-case value.
 
+Time bound of O(mn) as it uses two nested loops
+Space bound of O(mn) as it is storing a dp table of (m+1)(n+1)
+Transforming a string from empty characters means you must insert each character individually which has a cost
 ---
 
 ## Check your implementations

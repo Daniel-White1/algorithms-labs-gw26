@@ -89,11 +89,12 @@ order, are `[0, 1, 1, 2, 1]`. Visit neighbors in the order shown.
 | Vertex removed | Queue afterward | In-degree of `D` |
 |---|---|---|
 | A | `[B, C]` | 2 |
-| B | TODO | TODO |
-| C | TODO | TODO |
+| B | `[C]` | 1 |
+| C | `[D]` | 0 |
 
 Now add the edge `E -> B`. Which vertices reach the output before the
 algorithm stops? What does the function return?
+It can only reach `[A, C]` and the function returns None
 
 ### 1.2 Implementation
 
@@ -131,7 +132,8 @@ processed before that vertex, so one pass over the edges is enough.
 **TODO 1.3:** Give the time and extra-space bounds for Kahn's algorithm in
 terms of `V` vertices and `E` edges, excluding storage for the input graph.
 Briefly explain how often each vertex enters the queue and each edge is checked.
-
+Time Complexity: O(V + E). Each vertex enters the queue once and is removed once for O(V) time and each edge is checked once its starting vertex is removed for O(E) time.
+Space Complexity: O(V)
 ---
 
 ## Part 2: Kruskal's Algorithm and Union-Find
@@ -248,20 +250,22 @@ calls, then decide whether the edge is accepted.
 
 | Edge | Roots | Accept? | Total weight |
 |---|---|---|---|
-| `(B, D): 4` | TODO | TODO | TODO |
-| `(A, C): 5` | TODO | TODO | TODO |
-| `(D, E): 6` | TODO | TODO | TODO |
+| `(B, D): 4` | `(A, C)` | Yes | 10 |
+| `(A, C): 5` | `(A, A)` | No | 10 |
+| `(D, E): 6` | `(A, E)` | Yes | 16 |
 
 After checking `(B, D)`, what is `parent[D]`? Explain why a rejected edge
 can still change the parent array. Does Kruskal examine `(C, E): 7`?
-
+`parent[D]` = `A`. A rejected edge can change the array though path compression. No Kruskal does not examine `(C, E): 7`
 ### 2.3 Analysis
 
 **TODO 2.3:** For a connected graph, give Kruskal's total time bound,
 including initialization and sorting. You may use the lecture's amortized
 bound of `O(α(V))` per union-find operation, where `α` grows extremely slowly.
 Which step dominates? What changes if the edges are already sorted?
-
+Time complexity = O(V + ElogE + Ea(V)) = O(ElogE)
+Sorting dominates the time complexity equation
+If the edges are sorted then it becomes O(ElogE)
 ---
 
 ## Final check

@@ -84,9 +84,9 @@ occurs. Record where $j$ stops and whether you add $s$ to the results.
 | Shift `s` | Text indices checked | Final `j` | Append `s`? |
 |---|---|---|---|
 | 1 | `1` | 0 | No |
-| 2 | TODO | TODO | TODO |
-| 4 | TODO | TODO | TODO |
-| 5 | TODO | TODO | TODO |
+| 2 | `2,3` | 1 | No |
+| 4 | `4,5` | 1 | No |
+| 5 | `5,6` | 1 | No |
 
 ### 1.2 Implementation
 
@@ -174,9 +174,13 @@ At shift `6`, the hash is `7`; all five characters match, so record `6`.
 1. **Move from shift `6` to `7`.** Which digit leaves the window, and which
    digit enters? Substitute them into the rolling-hash formula and calculate
    the new hash.
+   outgoing digit = 3 and incoming digit = 2
+   (10(7 - 3 * 3) + 2) mod 13
+
 2. **Check shift `12`.** Its hash is `7`, so compare the characters. List the
    text and pattern indices checked before stopping. Is this a match or a
    spurious hit?
+   compares 6 to 3 and it is a spurious hit
 
 ### 2.2 Implementation
 
@@ -203,11 +207,15 @@ hash comparisons and character checks.
 
 | Case | Build hashes | Search | Total |
 |---|---|---|---|
-| Best | TODO | TODO | TODO |
-| Worst | TODO | TODO | TODO |
+| Best | O(m) | O(n) | O(n) |
+| Worst | O(m) | O(n + (n - m + 1) * m) | O(n + (n - m + 1) * m) |
 
 For each case, explain in one sentence how many windows need character checks
 and how many characters are checked in each one.
+
+Best case: Every window hash differs from the pattern hash, so no character-by-character verification is needed. The algorithm only builds the initial hashes and rolls through the windows.
+
+Worst case: Every text window has the same hash as the pattern, so every window needs verification. With all characters equal, each verification checks all m characters.
 
 ### Connection: Searching for several patterns
 
@@ -301,12 +309,13 @@ The first row is worked: `P[2] == P[4]`, so `k` increases to `3`.
 | Index `j` | Starting `k` | Fallbacks | `pi[j]` |
 |---|---|---|---|
 | 4 | 2 | none | 3 |
-| 5 | 3 | TODO | TODO |
-| 6 | 0 | TODO | TODO |
+| 5 | 3 | 3 -> 1 -> 0 | 0 |
+| 6 | 0 | none | 1 |
 
 Now trace the matcher at `i = 8`, starting with `q = 6`. Which pattern index
 is compared with `T[8]`? What shift is recorded, and what is `q` afterward?
-
+q = 6, P[6] = a, T[8] = a so increase q to 7
+q = m so record the starting shift 8 - 7 + 1 = 2
 ### 3.2 Implementation
 
 In the provided `string_search.py`:
@@ -330,12 +339,15 @@ Give tight bounds in terms of $n$ and $m$.
 
 | Case | Build `pi` | Search | Total |
 |---|---|---|---|
-| Best | TODO | TODO | TODO |
-| Worst | TODO | TODO | TODO |
+| Best | O(m) | O(n) | O(n + m) |
+| Worst | O(m) | O(n) | O(n + m) |
 
 Explain the worst-case bound in a few lines. Across the whole scan, how often
 can `q` increase? How does that limit the number of fallbacks? Use the same
 reasoning for `k` when building `pi`.
+Worst case: Long partial matches repeatedly end in mismatches
+q can increase at most 1 for each character. So the number of fallbacks can not increase the number of increases'
+same is for k in pi where k can increase at most m times so there is at most O(m) backs.
 
 ---
 

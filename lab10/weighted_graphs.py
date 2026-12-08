@@ -1,5 +1,4 @@
 """Complete Prim's algorithm and Dijkstra's algorithm for Lab 10."""
-
 from math import inf
 
 from min_priority_queue import MinPriorityQueue
@@ -20,19 +19,33 @@ def prim(graph, start=0):
     For an empty graph, return ([], 0). Otherwise start is a valid vertex.
     """
     n = len(graph)
+
     if n == 0:
-        return [], 0
+        return ([], 0)
+
     key = [inf] * n
     parent = [None] * n
     key[start] = 0
-    queue = MinPriorityQueue(key)
-    total = 0
 
-    # TODO 1.2: grow the tree and update the keys of queued neighbors
-    raise NotImplementedError("Complete prim")
+    Q = MinPriorityQueue(key)
+    total_weight = 0
 
-    return parent, total
+    while len(Q) > 0:
+        u = Q.pop_min()
 
+
+        if key[u] == inf:
+            return None
+
+        total_weight += key[u]
+
+        for v, weight in graph[u]:
+            if v in Q and weight < key[v]:
+                key[v] = weight
+                parent[v] = u
+                Q.decrease_key(v, weight)
+
+    return parent, total_weight
 
 def dijkstra(graph, source):
     """Return (distance, parent) for shortest paths from a valid source.
@@ -40,13 +53,29 @@ def dijkstra(graph, source):
     The graph is nonempty and may be directed. All weights are nonnegative.
     Unreachable vertices keep distance inf and parent None.
     """
-    distance = [inf] * len(graph)
-    parent = [None] * len(graph)
-    distance[source] = 0
-    queue = MinPriorityQueue(distance)
+    n = len(graph)
 
-    # TODO 2.2: finalize the closest vertex and relax its outgoing edges
-    raise NotImplementedError("Complete dijkstra")
+    distance = [inf] * n
+    parent = [None] * n
+    distance[source] = 0
+
+    Q = MinPriorityQueue(distance)
+
+    while len(Q) > 0:
+        u = Q.pop_min()
+
+        # Remaining vertices are unreachable.
+        if distance[u] == inf:
+            break
+
+        for v, weight in graph[u]:
+            if v in Q:
+                candidate = distance[u] + weight
+
+                if candidate < distance[v]:
+                    distance[v] = candidate
+                    parent[v] = u
+                    Q.decrease_key(v, candidate)
 
     return distance, parent
 

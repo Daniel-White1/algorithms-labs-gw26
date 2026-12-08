@@ -101,13 +101,13 @@ skipping the item, the value for taking it, and the resulting cell value.
 
 | Cell | Skip | Take | Result |
 |---|---|---|---|
-| `dp[2][5]` | TODO | TODO | TODO |
-| `dp[2][10]` | TODO | TODO | TODO |
-| `dp[3][10]` | TODO | TODO | TODO |
+| `dp[2][5]` | 0 | 20 | 20 |
+| `dp[2][10]` | 30 | 20 | 30 |
+| `dp[3][10]` | 30 | 40 | 40 |
 
 Which items produce the final answer? Give their total weight and value.
 
-**TODO**
+Item 2 and 3. Total weight of 5 + 5 = 10, Total value of 20 + 20 = 40
 
 ### Recover the selected items
 
@@ -142,19 +142,19 @@ Keep all inputs unchanged.
 
 1.  Derive the time and space bounds for building the table in terms of `n`
     and `W`. Give the traceback time separately.
-
-    **TODO**
+    Time complexity: O(nW)
+    Space complexity: O(nW)
+    Traceback Time: O(n)
 
 2.  A positive capacity stored in `b` binary bits can be as large as
     `2^b - 1`. Why is the table algorithm called *pseudo-polynomial*? What
     happens to its number of columns as `b` grows?
-
-    **TODO**
+    It is called pseudo-polynomial as its running time depends on capacity (W) rather then the bits needed to represent W. the number of bits can become expenential as b grows which would grow out the number of columns
 
 3.  Memoization would instead start at `dp[n][W]` and save only the cells
     that the recursion reaches. Give one advantage of each approach.
-
-    **TODO**
+    Advantage of bottom up approach is it starts with smaller subproblems and avoids a recursion overhead so its good when a lot of subproblems need to be calculated
+    Advantage of top down approach is it starts at dp[n][W] and then only explores the required subproblems so its good when you only need a small part fo the dp table to be calculated
 
 ---
 
@@ -228,8 +228,11 @@ provided so you can focus on the traceback.
 made, and any character recorded. Stop when either index reaches zero.
 Give the final subsequence. Explain the move from `(3, 4)` using the two
 neighboring values.
-
-**TODO**
+cell (4,5): compare B == B, move (3,4), character recorded B
+cell (3,4): cinoare C != A, left (3,3), no character recorded
+cell (3,3): compare C == C, diagnol (2,2), character recorded C
+cell (2,2): compare B != D, left (2,1), no character recorded
+cell (2,1): compare B == B, diagnol (1,0), character recorded B
 
 ### 2.2 Implementation and analysis
 
@@ -243,13 +246,13 @@ Empty input strings are valid and have an empty LCS. Keep inputs unchanged.
 
 1.  For strings of lengths `m` and `n`, derive the table's time and space
     bounds and the traceback time.
-
-    **TODO**
+    Table Time: O(mn), algorithm fills m, n cells which take constant time to calculate
+    Table Space: O(mn), table contains (m+1) (n+1) entries
+    Traceback Time: O(m+n). Each step decreases i or j
 
 2.  If we only needed the length, which rows would we need to keep while
     computing a new row?
-
-    **TODO**
+    Only need two rows current row and the previous one to provide the values above, diagonol, and left
 
 ---
 
@@ -321,14 +324,16 @@ Use the lecture network with `s = 0`, `A = 1`, `B = 2`, and `t = 3`:
 | Round | Path | Bottleneck | Total flow |
 |---|---|---|---|
 | 1 | `s -> A -> t` | 7 | 7 |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
+| 2 | `s -> A -> B -> t` | 3 | 10 |
+| 3 | `s -> B -> t` | 7 | 17 |
 
 After round 3, BFS cannot reach `t`. Which vertices can it reach? Use them
 as `S`. List the edges from `S` to `T` and add their capacities. How does
 this compare with the total flow?
-
-**TODO**
+t can reach 3 vertices
+S = {s, A, B} T = {t}
+A -> t = 7, B -> t = 10
+The cut capacity = 17 and the total flow is 17 which is the expected outcome
 
 ### 3.2 Implementation and analysis
 
@@ -340,20 +345,17 @@ flow matrix. Keep `capacity` unchanged.
 
 1.  Why do we add `b` to `residual[v][u]`? What can go wrong without
     backward edges?
-
-    **TODO**
+    We add b so the algorithm can undo previously sent flows that would get the alogithm stuck
 
 2.  Consider the diamond network with `s -> A`, `s -> B`, `A -> t`, and
     `B -> t`, each with capacity `C`, plus `A -> B` with capacity 1. How
     many rounds does Edmonds–Karp take? Why could a version that picks *any*
     augmenting path take `2C` rounds?
-
-    **TODO**
+    The alogirthm takes the shortest augmentation paths so it would just take the two direct paths (s -> A -> t), (s -> B -> t) resulting in 2 rounds. In order to take 2C rounds a algorithm has to chose the longer paths and send smaller units at a time
 
 3.  Edmonds–Karp performs `O(VE)` rounds, and each call to `bfs_path` may
     scan the whole matrix. Give the total running time.
-
-    **TODO**
+    Total running time: O(V^3E)
 
 ---
 
